@@ -32,7 +32,7 @@ main :: proc() {
     defer os.close(file)
 
     for {
-        buf: [1518]u8 //List of u8's
+        buf: [1500]u8 //List of u8's
         n, err := os.read(file, buf[:]
 
         )  // os.read wants ^File! n is the amount of bytes,

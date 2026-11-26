@@ -1,11 +1,18 @@
 package L2
 
+import "core:math/cmplx"
 import "core:log"
 import "core:slice"
 import "../utils"
 import "../tap"
 
-	arp_request : struct #packed{
+arp_request : struct #packed{
+	//ETH
+	dmac : [6]u8, //destination MAC
+	smac : [6]u8, //source MAC
+	ethtype : u16be, //ethertype
+
+	//ARP
 	htype : u16be, //Hardware type
 	ptype : u16be, //Protocol type
 	hlen : u8, //Hardware protocol lenght
@@ -67,7 +74,8 @@ send_arp_response :: proc() -> (ok:bool){
 		shad : [6]u8, //Sender hardware address (MAC)
 		spad : [4]u8, //Sender protocol address (IPv4
 		thad : [6]u8, //Target hardware address (MAC)
-		tpad : [4]u8, //Target protocol address (IPv4)
+		tpad : [4]u8 //Target protocol address
+
 	}
 
 	arp_response.dmac = arp_request.shad
@@ -96,4 +104,34 @@ send_arp_response :: proc() -> (ok:bool){
 
 
 	return true
+}
+
+
+// * Function to send an ARP request out
+send_arp_request :: proc(target_ip:[4]u8) -> (ok:bool,target_mac:[6]u8) {
+
+
+	arp_request.dmac = [6]u8{255, 255, 255, 255, 255, 255}
+	arp_request.smac = utils.MY_MAC
+	arp_request.ethtype = 0x0806
+
+	arp_request.htype =   0x0001 //Ethernet - hardware type: Ethernet
+	arp_request.ptype = 0x0800 //IPV4 - protocol type: IPV4
+	arp_request.hlen = 0x06 //MAC address is 6 bytes
+	arp_request.plen = 0x04 //IPv4 address has an length of 4 bytes
+	arp_request.oper =   0x0001 //ARP request
+	//Sender hardware address (MAC) - Set to my MAC
+	arp_request.shad = utils.MY_MAC
+	arp_request.spad = utils.MY_IP
+
+	log.infof("Sending ARP request for %v",target_ip)
+
+	arp_request_frame := utils.serialize_struct(&arp_request) //serialize arp request frame
+	write_error := tap.write_tap(arp_request_frame)
+
+	if !write_error {
+		log.error("failed sending ARP response")
+		return false,{0,0,0,0,0,0} //ERROR returns a failed send
+	}
+	return true,target_mac //Successful return
 }
