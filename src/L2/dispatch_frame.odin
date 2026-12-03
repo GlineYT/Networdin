@@ -2,7 +2,7 @@ package L2
 
 import "core:slice"
 import "core:log"
-
+import "../L3/IPv4"
 
 ethertypeIPv4 := []u8{0x8,0x0} //IPv4 ethertype
 ethertypeIPv6 := []u8{0x86,0xdd} //IPv6 ethertype
@@ -14,6 +14,7 @@ dispatch_frame :: proc(frame:[]u8){
 
     if slice.equal(ethertypeIPv4,ethertype){ //Slice.equal for comparison
         log.infof("This is an IPv4 packet")
+        IPv4.dispatch_ipv4(frame)
     } else if slice.equal(ethertypeIPv6,ethertype){
         log.infof("This is an IPv6 packet")
     } else if slice.equal(ethertypeARP,ethertype){
