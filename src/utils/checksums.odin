@@ -22,5 +22,5 @@ calculate_internet_checksum :: proc(data: []u8) -> u16be {
     }
 
     // One's complement
-    return u16be(sum)
+    return u16be(~sum)
 }

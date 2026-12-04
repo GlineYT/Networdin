@@ -99,7 +99,7 @@ send_arp_response :: proc() -> (ok:bool){
 	write_error := tap.write_tap(arp_response_frame)
 
 	if !write_error {
-		log.error("failed sending ARP response")\
+		log.error("failed sending ARP response")
 		return false
 	}
 
