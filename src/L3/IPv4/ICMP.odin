@@ -2,9 +2,7 @@ package L3
 
 import "core:log"
 import "../../utils"
-import "core:slice"
 import "core:mem"
-import "../../CONSTS"
 import "../../tap"
 
 icmp_header : struct #packed {
@@ -69,7 +67,7 @@ handle_icmp_request :: proc(request_data: []u8, src_ip: [4]u8, src_mac: [6]u8) {
 
 send_icmp_reply :: proc(icmp_payload: []u8, src_ip: [4]u8, dst_ip: [4]u8, src_mac: [6]u8, dst_mac: [6]u8) {
 
-    // 1. Build IPv4 Header
+    // * 1. Build IPv4 Header
     ip_header = {
         vihl = 0x45,
         tos = 0x00,
@@ -83,18 +81,18 @@ send_icmp_reply :: proc(icmp_payload: []u8, src_ip: [4]u8, dst_ip: [4]u8, src_ma
         dst_ip = dst_ip,
     }
 
-    // 2. Serialize to a LOCAL array to ensure memory safety
+    // * 2. Serialize to a LOCAL array to ensure memory safety
     ip_bytes: [20]u8
     mem.copy(&ip_bytes[0], &ip_header, 20) // Assuming struct is packed and 20 bytes
 
-    // 3. Calculate Checksum
+    // * 3. Calculate Checksum
     ip_sum := utils.calculate_internet_checksum(ip_bytes[:])
 
-    // 4. Update the checksum in the array directly (Big-Endian)
+    // * 4. Update the checksum in the array directly (Big-Endian)
     ip_bytes[10] = u8(ip_sum >> 8)
     ip_bytes[11] = u8(ip_sum & 0xFF)
 
-    // 5. Build Ethernet Header
+    // * 5. Build Ethernet Header
     eth_header : struct #packed {
         dst_mac: [6]u8,
         src_mac: [6]u8,
@@ -110,7 +108,7 @@ send_icmp_reply :: proc(icmp_payload: []u8, src_ip: [4]u8, dst_ip: [4]u8, src_ma
     eth_bytes: [14]u8
     mem.copy(&eth_bytes[0], &eth_header, 14)
 
-    // 6. Assemble the Frame
+    // * 6. Assemble the Frame
     total_len := 14 + 20 + len(icmp_payload)
     frame: [1514]u8
 

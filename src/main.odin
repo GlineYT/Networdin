@@ -5,7 +5,6 @@ import "./L2"
 import "./utils"
 import "core:os"
 import "core:log"
-import "core:fmt"
 
 
 main :: proc() {

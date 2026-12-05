@@ -2,13 +2,14 @@ package L3
 
 import "core:slice"
 import "core:log"
+import "../UDP"
 
 // * IPv4 packet dispatch
 // * Protocol constants
 ICMP:u8 = 1	// Internet Control Message Protocol
 IGMP:u8 = 2 // Internet Group Management Protocol
 TCP:u8 = 6	// Transmission Control Protocol
-UDP:u8 = 17 // User Datagram Protocol
+UDP_P:u8 = 17 // User Datagram Protocol
 ENCAP:u8 = 41 // IPv6 encapsulation
 OSPF:u8 = 89 // Open Shortest Path First
 SCTP:u8 = 132 // Stream Control Transmission Protocol
@@ -42,8 +43,10 @@ dispatch_ipv4 :: proc(frame:[]u8) {
 		log.info("Packet is IGMP")
 	} else if payl_type == TCP {
 		log.info("Packet is TCP")
-	} else if payl_type == UDP {
+	} else if payl_type == UDP_P {
 		log.info("Packet is UDP")
+		udp_datagram := packet[20:]
+		UDP.handle_udp(udp_datagram,src_ip,src_mac)
 	} else {
 		log.warnf("Unknown Packet Type for %v",payl_type)
 		return
