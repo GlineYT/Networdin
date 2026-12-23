@@ -69,7 +69,7 @@ send_icmp_reply :: proc(icmp_payload: []u8, src_ip: [4]u8, dst_ip: [4]u8, src_ma
 
     // * 1. Build IPv4 Header
     ip_header = {
-        vihl = 0x45,
+        vihl = 0x45, //* hardcode VIHL
         tos = 0x00,
         total_length = u16be(20 + len(icmp_payload)),
         identification = 0x0000,

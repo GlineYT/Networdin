@@ -6,6 +6,7 @@ import "core:os"
 CONF_STRING : string
 MY_IP : [4]u8
 MY_MAC : [6]u8
+MY_IPV6 : [8]u16be
 
 
 //General constants
@@ -23,9 +24,11 @@ set_constants :: proc (){
 
     ip := read_key("IP",CONF_STRING)
     mac := read_key("MAC",CONF_STRING)
+    ipv6 := read_key("IPv6",CONF_STRING)
 
     log.infof("ip adress as configured is %s",ip)
     log.infof("mac adress as configured is %s",mac)
+    log.infof("ipv6 adress as configured is %s",ipv6)
 
     conv_ok : bool
     MY_IP,conv_ok = convert_dd(ip)
@@ -33,4 +36,7 @@ set_constants :: proc (){
 
     MY_MAC,conv_ok = convert_mac(mac)
     log.infof("converted mac address is %v",MY_MAC)
+
+    MY_IPV6,conv_ok = convert_ipv6(ipv6)
+    log.infof("converted ipv6 address is %v",MY_IPV6)
 }
