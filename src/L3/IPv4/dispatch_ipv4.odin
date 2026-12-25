@@ -2,7 +2,7 @@ package L3
 
 import "core:slice"
 import "core:log"
-import "../UDP"
+import "../../L4/UDP"
 
 // * IPv4 packet dispatch
 // * Protocol constants

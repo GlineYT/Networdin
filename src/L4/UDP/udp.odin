@@ -2,7 +2,7 @@ package UDP
 
 import "core:slice"
 import "core:log"
-import "./services"
+import "../services"
 
 
 handle_udp :: proc(udp_datagram : []u8,src_ip: [4]u8, src_mac: [6]u8){

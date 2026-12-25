@@ -1,9 +1,9 @@
 package services
 
-import "../../../data"
-import "../../../utils"
+import "../../data"
+import "../../utils"
 import "core:mem"
-import "../../../tap"
+import "../../tap"
 
 send_udp_reply :: proc(udp_payload: []u8, dst_ip: [4]u8, dst_mac: [6]u8) {
 	// * IPv4 packet struct

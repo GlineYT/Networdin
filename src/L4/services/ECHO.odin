@@ -2,7 +2,7 @@ package services
 
 import "core:log"
 import"core:mem"
-import "../../../utils"
+import "../../utils"
 
 handle_echo :: proc(payload: []u8, src_port: u16be,src_ip: [4]u8, src_mac: [6]u8){
 	udp_header : struct #packed {
